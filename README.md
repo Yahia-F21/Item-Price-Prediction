@@ -2,7 +2,11 @@
 
 Predicting an item's sale price (`Y`) from store and product attributes, for CSE 281 Project 2. One script, a model zoo, out-of-fold evaluation for every model, and a blend that beats all of them.
 
-![Model comparison](docs/demo/plots/fig5_model_mae_comparison.png)
+![Item price pipeline run](docs/demo/item-price-demo.gif)
+
+[Watch the full run (69s)](docs/demo/item-price-demo.mp4) · [Run output](docs/demo/run-output.txt)
+
+![Model comparison](docs/demo/fig5_model_mae_comparison.png)
 
 ## Results from a real run
 
@@ -19,7 +23,7 @@ Reduced configuration (see below), 6000 training rows, 89 engineered features, 2
 | Ridge (alpha 5) | 0.3747 | 0.4860 | 0.7704 |
 | ExtraTrees | 0.3856 | 0.4995 | 0.7575 |
 
-The full output of that run is in [`docs/demo/run-output.txt`](docs/demo/run-output.txt); the plots it wrote are in [`docs/demo/plots/`](docs/demo/plots/).
+The full output of that run is in [`docs/demo/run-output.txt`](docs/demo/run-output.txt); the plots it wrote are in [`docs/demo/`](docs/demo/).
 
 ## What the pipeline does
 
@@ -44,6 +48,15 @@ Outputs land in `plots_v6/` and `submissions_v6/` next to the script. `project2_
 **What `demo_reduced.py` changes**, and nothing else: 2 folds instead of 10; ExtraTrees 50 trees with squared error instead of 600 with MAE; HistGBM 100 iterations at lr 0.10 instead of 1000 at 0.03; XGBoost, LightGBM and CatBoost each reduced to one seed and one config at 80 trees and lr 0.10 instead of 3 seeds × up to 12 configs at 3000 trees; Optuna skipped when not installed. Feature engineering, target encoding, stacking, the blend search, pseudo-labelling and the plots run as written.
 
 That is why the numbers above are worse than the full configuration's: fewer folds and far fewer trees. The ranking of models and the blend's edge over every single model hold either way.
+
+## Demo
+
+The GIF is the real reduced run finishing: models training with their OOF scores, the stacking layer, the blend weight search, pseudo-labelling and the plots being written. The full 69-second recording and the raw stream are in [`docs/demo/`](docs/demo/).
+
+| | |
+|---|---|
+| ![Models training](docs/demo/01-models-training.png) **Models training with OOF scores** | ![Leaderboard](docs/demo/02-leaderboard.png) **Final leaderboard** |
+| ![Plots written](docs/demo/03-plots-written.png) **Plots and submissions written** | |
 
 ## Repo contents
 
