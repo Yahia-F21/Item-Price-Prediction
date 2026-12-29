@@ -52,7 +52,7 @@ warnings.filterwarnings('ignore')
 # ── Configuration ────────────────────────────────────────────────────────────
 SEED      = 42
 N_FOLDS   = 10
-DATA_DIR  = r'd:\AI project'           # <-- change if your data is elsewhere
+DATA_DIR  = os.path.dirname(os.path.abspath(__file__))   # the folder holding train.csv
 PLOT_DIR  = os.path.join(DATA_DIR, 'plots_v6')
 SUB_DIR   = os.path.join(DATA_DIR, 'submissions_v6')
 os.makedirs(PLOT_DIR, exist_ok=True)
@@ -230,6 +230,12 @@ X_test  = test_f.copy()
 for c in set(X_train.columns) - set(X_test.columns):
     X_test[c] = 0
 X_test = X_test[X_train.columns]
+
+# Median-impute any remaining NaNs so linear models (Ridge) accept the matrix.
+from sklearn.impute import SimpleImputer
+_imputer = SimpleImputer(strategy='median')
+X_train = pd.DataFrame(_imputer.fit_transform(X_train), columns=X_train.columns, index=X_train.index)
+X_test  = pd.DataFrame(_imputer.transform(X_test),      columns=X_test.columns,  index=X_test.index)
 print(f"  Final feature count: {X_train.shape[1]}")
 
 # ============================================================
