@@ -1,0 +1,86 @@
+  [INFO] optuna not installed — skipping LGBM tuning. Run: pip install optuna
+======================================================================
+CSE 281 - Project 2: Item Price Prediction (V6)
+======================================================================
+
+[1/8] Loading data...
+  Train: (6000, 12)  |  Test: (2523, 11)
+
+[2/8] Preprocessing...
+
+[3/8] Feature engineering (V5 base + V6 additions)...
+  Final feature count: 89
+
+[4/8] Optuna hyperparameter search for LightGBM (40 trials)...
+  Skipping Optuna — using default LGBM params from V5.
+
+[5/8] Training all models (10-fold OOF)...
+  Ridge_a5                           MAE=0.3747  RMSE=0.4860  R²=0.7704
+  ExtraTrees                         MAE=0.3856  RMSE=0.4995  R²=0.7575
+  HistGBM                            MAE=0.3519  RMSE=0.4740  R²=0.7816
+  XGB_s42                            MAE=0.3576  RMSE=0.4769  R²=0.7789
+  LGB_s42_l63                        MAE=0.3648  RMSE=0.4875  R²=0.7690
+  CB_d6_s42                          MAE=0.3513  RMSE=0.4718  R²=0.7837
+
+  Best CatBoost: CB_d6_s42  MAE=0.3513
+
+[6/8] Stacking layer...
+  Stack (Ridge meta) OOF MAE: 0.3511
+
+[7/8] Building optimized ensemble (20 random starts)...
+
+  Top blend weights (> 1%):
+    CB_d6_s42                          0.4188
+    HistGBM                            0.3782
+    Stack_Ridge                        0.2030
+
+  Blended OOF MAE:  0.3471
+  Blended OOF RMSE: 0.4664   R²: 0.7886
+  Simple Avg OOF MAE: 0.3535
+
+[7b/8] Two-round pseudo-labeling...
+    Round 1 pseudo blend ready (pseudo weight=0.1)
+    Round 2 pseudo blend ready (pseudo weight=0.1)
+
+[8/8] Generating and saving visualizations...
+  Saved: /workspace/repos/Item-Price-Prediction/plots_v6/fig1_target_distribution.png
+  Saved: /workspace/repos/Item-Price-Prediction/plots_v6/fig2_correlation_heatmap.png
+  Saved: /workspace/repos/Item-Price-Prediction/plots_v6/fig3_mrp_vs_target.png
+  Saved: /workspace/repos/Item-Price-Prediction/plots_v6/fig4_target_by_outlet_type.png
+  Saved: /workspace/repos/Item-Price-Prediction/plots_v6/fig5_model_mae_comparison.png
+  Saved: /workspace/repos/Item-Price-Prediction/plots_v6/fig6_actual_vs_predicted_residuals.png
+
+======================================================================
+ALL MODELS — ranked by OOF MAE (lower = better)
+======================================================================
+   1. Stack_Ridge                        MAE=0.3511  RMSE=0.4640 ★ BEST
+   2. CB_d6_s42                          MAE=0.3513  RMSE=0.4718
+   3. HistGBM                            MAE=0.3519  RMSE=0.4740
+   4. XGB_s42                            MAE=0.3576  RMSE=0.4769
+   5. LGB_s42_l63                        MAE=0.3648  RMSE=0.4875
+   6. Ridge_a5                           MAE=0.3747  RMSE=0.4860
+   7. ExtraTrees                         MAE=0.3856  RMSE=0.4995
+
+  >> Optimized Blend (multi-start)  MAE=0.3471  RMSE=0.4664  R²=0.7886
+  >> Simple Average                 MAE=0.3535
+  >> Stack (Ridge meta)             MAE=0.3511
+
+SUBMISSION ORDER (try in order, keep whichever scores lowest on leaderboard):
+  1. submissions_v6/submission_v6_blend.csv     — main bet (optimized blend)
+  2. submissions_v6/submission_v6_pseudo_r2.csv — pseudo-labeled round 2
+  3. submissions_v6/submission_v6_pseudo_r1.csv — pseudo-labeled round 1
+  4. submissions_v6/submission_v6_stack.csv     — stacked meta-learner
+
+PLOTS saved to: /workspace/repos/Item-Price-Prediction/plots_v6
+  fig1_target_distribution.png
+  fig2_correlation_heatmap.png
+  fig3_mrp_vs_target.png
+  fig4_target_by_outlet_type.png
+  fig5_model_mae_comparison.png
+  fig6_actual_vs_predicted_residuals.png
+
+Seed=42 — all models fully reproducible.
+
+======================================================================
+V6 complete.
+======================================================================
